@@ -5,6 +5,7 @@ import { normalizeNewsletterEmail, syncSubscriberToBrevo } from "@/lib/newslette
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { safeInternalReturnPath } from "@/lib/platform/return-path";
+import { syncNewUnconfirmedSignup } from "@/lib/platform/unconfirmed-accounts";
 
 function text(formData: FormData, name: string) {
   return String(formData.get(name) ?? "").trim();
@@ -63,7 +64,7 @@ export async function signUp(formData: FormData) {
   if (password.length < 10) redirect("/account/sign-up?error=Use+a+password+with+at+least+10+characters");
   const supabase = await createClient();
   if (!supabase) redirect("/account/sign-up?error=Accounts+are+not+configured+yet");
-  const { error } = await supabase.auth.signUp({
+  const { data: signUpData, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -73,6 +74,12 @@ export async function signUp(formData: FormData) {
   });
   if (error) redirect(`/account/sign-up?error=${encodeURIComponent("We could not create the account. Check the details and try again.")}`);
   if (newsletterConsent) await subscribeSignupEmail(email);
+  try {
+    const admin = createAdminClient();
+    if (admin && signUpData.user) await syncNewUnconfirmedSignup(admin, signUpData.user.id, email);
+  } catch {
+    // The daily cron backfill picks up any account missed here.
+  }
   redirect(`/account/sign-in?notice=Check+your+email+to+verify+the+account&next=${encodeURIComponent(next)}`);
 }
 
