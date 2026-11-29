@@ -10,6 +10,11 @@ import {
 } from "@/lib/platform/reengagement";
 import { shouldSendStudyReminder } from "@/lib/platform/study-planner-premium";
 import { isReengagementCronEnabled } from "@/lib/platform/reengagement-safety";
+import {
+  isUnconfirmedSyncEnabled,
+  removeConfirmedAccountsFromBrevo,
+  syncPendingUnconfirmedAccounts,
+} from "@/lib/platform/unconfirmed-accounts";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function GET(request: Request) {
@@ -102,12 +107,42 @@ export async function GET(request: Request) {
         // Leave unsynced contacts queued for the next daily run.
       }
     }
-    const details = { expiredCount, reminderCount, checkedMemberships: expiring?.length ?? 0, studyReminderCount, studyEmailCount, checkedStudySessions: studySessions?.length ?? 0, subscriberSyncCount, checkedSubscribers: pendingSubscribers?.length ?? 0, ...(await runReengagement(admin, runDate)) };
+    const details = { expiredCount, reminderCount, checkedMemberships: expiring?.length ?? 0, studyReminderCount, studyEmailCount, checkedStudySessions: studySessions?.length ?? 0, subscriberSyncCount, checkedSubscribers: pendingSubscribers?.length ?? 0, ...(await runUnconfirmedAccountSync(admin)), ...(await runReengagement(admin, runDate)) };
     await admin.from("cron_runs").update({ status: "success", details, completed_at: new Date().toISOString() }).eq("id", run.id);
     return NextResponse.json({ ok: true, ...details });
   } catch (error) {
     await admin.from("cron_runs").update({ status: "failed", details: { error: error instanceof Error ? error.message.slice(0, 500) : "Unknown error" }, completed_at: new Date().toISOString() }).eq("id", run.id);
     return NextResponse.json({ message: "Daily job failed." }, { status: 500 });
+  }
+}
+
+/**
+ * Keeps the Brevo "Unconfirmed Accounts" list in sync: catches any signup
+ * the inline sync missed (plus the one-time backfill of pre-existing
+ * unconfirmed accounts), and removes anyone who has since confirmed so the
+ * reminder automation stops nudging them.
+ *
+ * Off unless UNCONFIRMED_ACCOUNT_SYNC_ENABLED is explicitly "true" — same
+ * reasoning as the re-engagement flag below. A failure here never fails the
+ * run.
+ */
+async function runUnconfirmedAccountSync(admin: NonNullable<ReturnType<typeof createAdminClient>>) {
+  if (!isUnconfirmedSyncEnabled(process.env.UNCONFIRMED_ACCOUNT_SYNC_ENABLED)) {
+    return { unconfirmedSyncEnabled: false as const };
+  }
+  try {
+    const synced = await syncPendingUnconfirmedAccounts(admin);
+    const removed = await removeConfirmedAccountsFromBrevo(admin);
+    return {
+      unconfirmedSyncEnabled: true as const,
+      unconfirmedAccountsSynced: synced.synced,
+      unconfirmedAccountsChecked: synced.checked,
+      confirmedAccountsRemoved: removed.removed,
+      confirmedAccountsChecked: removed.checked,
+    };
+  } catch (error) {
+    console.error("[cron] unconfirmed-account Brevo sync failed", error);
+    return { unconfirmedSyncEnabled: true as const, unconfirmedSyncFailed: true };
   }
 }
 
