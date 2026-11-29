@@ -83,6 +83,22 @@ export async function signUp(formData: FormData) {
   redirect(`/account/sign-in?notice=Check+your+email+to+verify+the+account&next=${encodeURIComponent(next)}`);
 }
 
+export async function resendConfirmationEmail(formData: FormData) {
+  const email = text(formData, "email").toLowerCase();
+  const next = safeInternalReturnPath(text(formData, "next"), "/dashboard/profile");
+  const supabase = await createClient();
+  if (supabase) {
+    await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: {
+        emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://nouncompass.me"}/account/auth/callback?next=${encodeURIComponent(next)}`,
+      },
+    });
+  }
+  redirect("/account/confirm?notice=If+that+address+has+an+unconfirmed+account,+a+new+confirmation+email+has+been+sent");
+}
+
 export async function requestPasswordReset(formData: FormData) {
   const email = text(formData, "email").toLowerCase();
   const supabase = await createClient();
