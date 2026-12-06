@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
     const privateNoStoreHeader = { key: "Cache-Control", value: "private, no-store" };
 
     return [
+      { source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }] },
       { source: "/opengraph-image", headers: [noIndexSocialImageHeader] },
       { source: "/twitter-image", headers: [noIndexSocialImageHeader] },
       { source: "/articles/:slug/opengraph-image", headers: [noIndexSocialImageHeader] },
