@@ -2,7 +2,7 @@ import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(
-  "Victorious, Founder and Editor of NOUN Compass",
+  "Victorious: Founder and Editor",
   "Read about Victorious, the founder and editor responsible for NOUN Compass product direction, publishing standards, and student-help workflows.",
   "/authors/victor",
 );

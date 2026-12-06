@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { studyPlannerCoursesForCodes, studyPlannerStats } from "@/lib/study-planner-catalog";
 
 export const metadata = createMetadata(
-  "NOUN Study Planner and Reading Timetable Generator",
+  "NOUN Study Planner and Timetable Generator",
   "Build a personalized weekly NOUN study timetable using your courses, availability, and study rhythm.",
   "/tools/study-planner",
 );
