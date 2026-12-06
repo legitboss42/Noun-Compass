@@ -138,7 +138,7 @@ const ARTICLE_SEARCH_INTENT_OVERRIDES = {
   },
   "noun-study-centres-in-ogun": {
     title: "NOUN Study Centres In Ogun: Verified Centres In Abeokuta And Awa-Ijebu, Plus The Ilaro Caution",
-    seoTitle: "NOUN Study Centres in Ogun | Centre Guide",
+    seoTitle: "NOUN Study Centres in Ogun State | Centre Guide",
     description:
       "Review the Ogun study-centre classifications recorded in an earlier editorial pass dated 19 June 2026, then recheck the right centre before travelling.",
     seoDescription:
