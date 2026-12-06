@@ -2800,3 +2800,7 @@ body {
 @media (max-width: 720px) {
   .account-link { display: none; }
 }
+
+/* Sign-up: submit stays disabled and dimmed while a blocked school email is typed. */
+.platform-form button[type="submit"]:disabled { opacity: .4; filter: grayscale(.6); cursor: not-allowed; }
+.platform-form label .form-message-error { display: block; margin-top: 8px; font-weight: 400; }

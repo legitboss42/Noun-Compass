@@ -1,7 +1,7 @@
 export default function Loading() {
   return (
-    <main id="main-content" className="container empty-page" aria-busy="true">
+    <div className="container empty-page" role="status" aria-busy="true">
       <span className="sr-only">Loading page</span>
-    </main>
+    </div>
   );
 }

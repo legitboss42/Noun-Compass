@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/contact-form";
 import { createMetadata } from "@/lib/metadata";
 import { site } from "@/data/site";
 export const metadata = createMetadata(
-  "Contact NOUN Compass Support and Editorial Team",
+  "Contact NOUN Compass Support Team",
   "Contact NOUN Compass for corrections, editorial questions, material reports, and practical student enquiries.",
   "/contact",
 );

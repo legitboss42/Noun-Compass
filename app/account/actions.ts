@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { safeInternalReturnPath } from "@/lib/platform/return-path";
 import { syncNewUnconfirmedSignup } from "@/lib/platform/unconfirmed-accounts";
+import { BLOCKED_SIGNUP_EMAIL_MESSAGE, isBlockedSignupEmail } from "@/lib/platform/blocked-email-domains";
 
 function text(formData: FormData, name: string) {
   return String(formData.get(name) ?? "").trim();
@@ -61,6 +62,7 @@ export async function signUp(formData: FormData) {
   const password = text(formData, "password");
   const newsletterConsent = formData.get("newsletterConsent") === "yes";
   const next = safeInternalReturnPath(text(formData, "next"), "/dashboard/profile");
+  if (isBlockedSignupEmail(email)) redirect(`/account/sign-up?error=${encodeURIComponent(BLOCKED_SIGNUP_EMAIL_MESSAGE)}`);
   if (password.length < 10) redirect("/account/sign-up?error=Use+a+password+with+at+least+10+characters");
   const supabase = await createClient();
   if (!supabase) redirect("/account/sign-up?error=Accounts+are+not+configured+yet");
