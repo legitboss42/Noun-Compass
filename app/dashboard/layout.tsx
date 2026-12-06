@@ -1,3 +1,4 @@
+import { SchoolEmailNotice } from "@/components/school-email-notice";
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/platform/auth";
 import { signOut } from "@/app/account/actions";
@@ -30,5 +31,5 @@ export default async function DashboardLayout({ children }: { children: React.Re
     .eq("id", user.id)
     .maybeSingle() ?? { data: null };
 
-  return <main id="main-content" className="platform-shell" data-auth-shell="student"><StudentMobileHeader displayName={profile?.display_name} email={user.email} signOutAction={signOut} /><div className="container platform-layout"><aside className="platform-sidebar"><span className="eyebrow">Student workspace</span><PlatformNavigation ariaLabel="Student dashboard" links={dashboardLinks} /><form action={signOut}><button type="submit">Sign out</button></form></aside><div className="platform-main">{children}</div></div><StudentMobileBottomNavigation /></main>;
+  return <main id="main-content" className="platform-shell" data-auth-shell="student"><StudentMobileHeader displayName={profile?.display_name} email={user.email} signOutAction={signOut} /><div className="container platform-layout"><aside className="platform-sidebar"><span className="eyebrow">Student workspace</span><PlatformNavigation ariaLabel="Student dashboard" links={dashboardLinks} /><form action={signOut}><button type="submit">Sign out</button></form></aside><div className="platform-main"><SchoolEmailNotice email={user.email} />{children}</div></div><StudentMobileBottomNavigation /></main>;
 }
