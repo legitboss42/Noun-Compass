@@ -8,7 +8,7 @@ export function ChangeEmailForm({ currentEmail }: { currentEmail: string }) {
   const [email, setEmail] = useState("");
   const blocked = isBlockedSignupEmail(email);
   return (
-    <section aria-labelledby="change-email-title">
+    <section id="change-email" aria-labelledby="change-email-title">
       <h2 id="change-email-title">Change email address</h2>
       <p>Your account email is <strong>{currentEmail}</strong>. Enter a new personal email address and we will send a confirmation message to it. Your saved plans and progress stay with your account.</p>
       <form action={changeEmailAddress} className="platform-form">
