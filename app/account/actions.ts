@@ -7,6 +7,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { safeInternalReturnPath } from "@/lib/platform/return-path";
 import { syncNewUnconfirmedSignup } from "@/lib/platform/unconfirmed-accounts";
 import { BLOCKED_SIGNUP_EMAIL_MESSAGE, isBlockedSignupEmail } from "@/lib/platform/blocked-email-domains";
+import { validateEmailChange } from "@/lib/platform/change-email";
+import { requireUser } from "@/lib/platform/auth";
 
 function text(formData: FormData, name: string) {
   return String(formData.get(name) ?? "").trim();
@@ -126,4 +128,18 @@ export async function signOut() {
   const supabase = await createClient();
   await supabase?.auth.signOut();
   redirect("/");
+}
+
+export async function changeEmailAddress(formData: FormData) {
+  const user = await requireUser("/dashboard/profile");
+  const result = validateEmailChange(user.email ?? "", text(formData, "newEmail"));
+  if (!result.ok) redirect(`/dashboard/profile?error=${encodeURIComponent(result.message)}`);
+  const supabase = await createClient();
+  if (!supabase) redirect("/dashboard/profile?error=Accounts+are+not+configured+yet");
+  const { error } = await supabase.auth.updateUser(
+    { email: result.email },
+    { emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://nouncompass.me"}/account/auth/callback?next=${encodeURIComponent("/dashboard/profile")}` },
+  );
+  if (error) redirect(`/dashboard/profile?error=${encodeURIComponent("We could not change the email address. Try again or contact support.")}`);
+  redirect("/dashboard/profile?notice=Check+the+inbox+of+your+new+email+address+to+confirm+the+change");
 }
