@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 const links: readonly (readonly [string, string, AdminPermission])[] = [
   ["Overview", "/admin", "overview.read"],
   ["Users", "/admin/users", "users.read"],
+  ["Activity", "/admin/activity", "users.read"],
   ["Memberships", "/admin/memberships", "memberships.read"],
   ["Payments", "/admin/payments", "payments.read"],
   ["Articles", "/admin/articles", "articles.read"],
