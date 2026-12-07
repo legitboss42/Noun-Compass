@@ -19,6 +19,7 @@ import {
   slugifyHeading,
 } from "@/components/article-elements";
 import { BlogCover } from "@/components/BlogCover";
+import { SemesterPassCta } from "@/components/semester-pass-cta";
 import { getAllArticles, getArticle, formatDate } from "@/lib/articles";
 import { getArticleFaqs } from "@/lib/article-faqs";
 import { getEditorialProfile } from "@/lib/editorial";
@@ -365,6 +366,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               />
             </div>
+
+            <SemesterPassCta slug={slug} />
 
             <SourceNote url={article.officialSourceUrl} />
 
