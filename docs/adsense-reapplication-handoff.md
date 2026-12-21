@@ -49,9 +49,10 @@ No further bio input is required unless the owner wants to add more.
    language English (en). User choices: Consent On, Manage options On, Do not consent On,
    Close (do not consent) Off. Status: **Published 21 Dec 2026** (verified in the
    Messages table). webgrowth.info deliberately excluded (separate project).
-   Follow-up: reconcile the `/privacy-policy` ad-disclosure wording (commit d55c250 says
-   "non-personalized ads for EEA/UK/CH") with the consent-message flow now that EEA/UK/CH
-   visitors get a consent prompt instead of automatic NPA.
+   Follow-up RESOLVED 2026-12-21: `/privacy-policy` ad-disclosure wording reconciled
+   with the consent-message flow — the EEA/UK/CH paragraph now describes the consent
+   prompt (consent / manage options / do not consent) and non-personalised ads only
+   when the visitor does not consent, replacing the deprecated automatic-NPA claim.
 3. ~~**AdSense UI — URL-prefix exclusions**~~ — **DONE 2026-12-21: 10 prefix
    exclusions SAVED for nouncompass.me** (Ads → By site → nouncompass.me → Edit →
    Excluded pages → Add exclusion → "All pages under this section" → Apply to site →
