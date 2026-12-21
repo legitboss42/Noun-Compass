@@ -39,11 +39,19 @@ No further bio input is required unless the owner wants to add more.
 ## 3. Manual steps before reapplying (in order)
 
 1. ~~**Fill the OWNER_INPUT_NEEDED items above**~~ — **DONE** (commit 4fb790b); see section 2.
-2. ~~**Decide the CMP**~~ — **DECIDED 2026-12-21: serve non-personalized ads to EEA/UK/CH visitors**
-   (owner decision; ~1% of traffic — GSC 90d: NGA 1,149 clicks vs UK 8). Implementation is
-   the zero-code AdSense dashboard setting (Privacy & messaging → European regulations →
-   non-personalized ads), applied AFTER approval. No third-party CMP or consent banner
-   needed. Privacy policy updated to state the non-personalized handling for EEA/UK/CH.
+2. ~~**Decide the CMP**~~ — **RESOLVED 2026-12-21: Google's European regulations consent
+   message created and PUBLISHED for nouncompass.me** (AdSense → Privacy and messaging →
+   European regulations). Note: the old plan (account-level "non-personalized ads" toggle)
+   is dead — Google deprecated the Ad choice control / account-level NPA setting for
+   EEA/UK/CH on 16 May 2025, so a consent message is the compliant replacement.
+   Message config: name "NOUN Compass European regulations message", site nouncompass.me,
+   privacy policy URL https://nouncompass.me/privacy-policy, site logo attached,
+   language English (en). User choices: Consent On, Manage options On, Do not consent On,
+   Close (do not consent) Off. Status: **Published 21 Dec 2026** (verified in the
+   Messages table). webgrowth.info deliberately excluded (separate project).
+   Follow-up: reconcile the `/privacy-policy` ad-disclosure wording (commit d55c250 says
+   "non-personalized ads for EEA/UK/CH") with the consent-message flow now that EEA/UK/CH
+   visitors get a consent prompt instead of automatic NPA.
 3. **AdSense UI — URL-prefix exclusions.** In the AdSense account, exclude private,
    transactional, tool, support, auth, and callback routes from ads. The code loader
    is a fail-closed allowlist (`lib/adsense.ts`: only durable public editorial/trust
@@ -83,7 +91,8 @@ No further bio input is required unless the owner wants to add more.
 
 ## 5. Highest-leverage next action
 
-Items 1–2 are done. Next: item 3 — add the URL-prefix exclusions in the AdSense
-dashboard when the account is ready (list above is final and matches the live
-route tree). Then item 4 (ads.txt ID check), item 5 (reapplication), item 6
-(Vercel flags) only after approval.
+Items 1–2 are done (consent message published 2026-12-21). Next: item 3 — add the
+URL-prefix exclusions in the AdSense dashboard when the account is ready (list above is
+final and matches the live route tree). Then item 4 (ads.txt ID check), item 5
+(reapplication — mention the published European regulations consent message in the
+framing), item 6 (Vercel flags) only after approval.
