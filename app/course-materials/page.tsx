@@ -55,6 +55,37 @@ const popularCodes = [
   "CHM101",
 ];
 
+// Original editorial curation: catalog counts are computed from the indexed
+// data at render time; the guidance text is NOUN Compass's own and is not
+// available from the NOUN source pages.
+const facultyCatalogCounts = courseMaterials.reduce<Record<string, number>>((acc, material) => {
+  acc[material.sourceFaculty] = (acc[material.sourceFaculty] ?? 0) + 1;
+  return acc;
+}, {});
+
+const facultyCount = (faculty: string) => (facultyCatalogCounts[faculty] ?? 0).toLocaleString();
+
+const facultyGroups = [
+  {
+    id: "general-studies",
+    title: "Cross-programme compulsory courses",
+    faculties: ["General Studies"],
+    body: "General Studies codes are shared by every NOUN undergraduate regardless of programme, so the same GST material is read side by side by Arts, Sciences, and Management students. When a summary or a friend's notes disagree with your facilitator, the facilitator's instructions for your semester win.",
+  },
+  {
+    id: "professional-faculties",
+    title: "Professional and programme-specific faculties",
+    faculties: ["Law", "Health Sciences", "Computing"],
+    body: "These catalogues are smaller and tied closely to one programme each. Level placement and sequencing matter more here, so check the level and semester fields against your registration record before opening a file. If your code is missing from the library, do not assume it does not exist — report it and check the linked NOUN page.",
+  },
+  {
+    id: "broad-faculties",
+    title: "Broad teaching faculties",
+    faculties: ["Social Sciences", "Arts", "Management Sciences", "Education", "Agriculture", "Sciences"],
+    body: "The largest groups in the library, and the ones where codes are shared across many programmes. Similar titles can sit under different codes, so match the code, title, and level against your own programme list before downloading. The credit-unit field is the quickest way to see the workload before you commit.",
+  },
+];
+
 export default async function CourseMaterialsPage({
   searchParams,
 }: {
@@ -230,6 +261,101 @@ export default async function CourseMaterialsPage({
             </li>
             <li>Open a related NOUN Compass guide if you need extra help.</li>
             <li>If you want to compare versions, open the linked NOUN page.</li>
+          </ol>
+          <p className="material-how-note">
+            <strong>What this library is:</strong> an independent, organised
+            index of NOUN-published course materials with direct PDF delivery
+            and a last-checked date on every listing.{" "}
+            <strong>What it is not:</strong> a replacement for your current
+            NOUN portal record, a past-question bank, or a guarantee that a
+            listing matches the edition your facilitator distributes. When the
+            two disagree, your registration record and the linked NOUN page
+            take priority.
+          </p>
+        </section>
+
+        <section className="faculty-guide" aria-labelledby="faculty-guide-heading">
+          <h2 id="faculty-guide-heading">What to expect by faculty</h2>
+          <p className="faculty-guide-lede">
+            The library indexes {courseMaterials.length.toLocaleString()}{" "}
+            materials across {faculties.length} faculty sources. Knowing which
+            kind of catalogue you are searching saves time: the matching
+            habits below differ by group, and every count here is computed
+            live from the indexed data.
+          </p>
+          {facultyGroups.map((group) => (
+            <article key={group.id} className="faculty-guide-group">
+              <h3>
+                {group.title}{" "}
+                <span className="faculty-guide-count">
+                  {group.faculties
+                    .map((faculty) => `${faculty} (${facultyCount(faculty)})`)
+                    .join(" · ")}
+                </span>
+              </h3>
+              <p>{group.body}</p>
+            </article>
+          ))}
+          <table className="faculty-guide-table">
+            <caption>Indexed materials by faculty source</caption>
+            <thead>
+              <tr>
+                <th scope="col">Faculty source</th>
+                <th scope="col">Indexed materials</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(facultyCatalogCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(([faculty, count]) => (
+                  <tr key={faculty}>
+                    <th scope="row">
+                      <a href={`/course-materials?faculty=${encodeURIComponent(faculty)}`}>
+                        {faculty}
+                      </a>
+                    </th>
+                    <td>{count.toLocaleString()}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section className="study-order">
+          <h2>A study order that works</h2>
+          <p>
+            Course materials reward order. This sequence comes from how NOUN
+            builds its own units — course guide, intended learning outcomes,
+            formative assessment — and it works the same way across faculties:
+          </p>
+          <ol>
+            <li>
+              <strong>Start with the course guide, not the unit PDFs.</strong>{" "}
+              The guide states the assessment weighting, required readings, and
+              how the grade is built — context a single unit file cannot give
+              you.
+            </li>
+            <li>
+              <strong>Read each unit&apos;s intended learning outcomes first.</strong>{" "}
+              NOUN units are structured around ILOs. They define what
+              &ldquo;finished&rdquo; means for that unit before you read a
+              page of content.
+            </li>
+            <li>
+              <strong>Map TMA deadlines to units as you go.</strong> Tutor-Marked
+              Assignments are deadline-driven; working backwards from the
+              deadline keeps you ahead instead of catching up.
+            </li>
+            <li>
+              <strong>Use the formative and self-assessment questions inside
+              the material before exam season.</strong> They practise the
+              application style examinations reward, rather than pure recall.
+            </li>
+            <li>
+              <strong>Re-verify codes, titles, and semester placement every
+              registration cycle.</strong> Codes are reused and titles are
+              revised between editions; your registration slip is the tie-breaker.
+            </li>
           </ol>
         </section>
 

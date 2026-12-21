@@ -793,6 +793,8 @@ h6,
   body:has(.material-summary-document) .disclaimer-box,
   body:has(.material-summary-document) .material-how,
   body:has(.material-summary-document) .popular-codes,
+  body:has(.material-summary-document) .faculty-guide,
+  body:has(.material-summary-document) .study-order,
   body:has(.material-summary-document) .material-filters,
   body:has(.material-summary-document) .material-results-heading,
   body:has(.material-summary-document) .material-list > article:not(:has(.material-summary-document)),
@@ -1283,6 +1285,23 @@ button, a, input, textarea, select { outline-offset: 4px; }
 .material-how { margin-block: 34px; padding: 26px; background: var(--soft); }
 .material-how h2, .popular-codes h2, .material-faq h2 { margin-top: 0; }
 .material-how li { margin-block: 10px; color: var(--muted); }
+.material-how-note { margin-block: 18px 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.65; }
+.faculty-guide { margin-block: 34px; }
+.faculty-guide h2 { margin-top: 0; }
+.faculty-guide-lede { color: var(--muted); line-height: 1.65; max-width: 70ch; }
+.faculty-guide-group { margin-block: 22px; padding: 22px; background: var(--soft); border-left: 4px solid var(--green); }
+.faculty-guide-group h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.faculty-guide-count { display: block; margin-top: 4px; color: var(--green-dark); font-family: var(--font-geist-mono); font-size: .72rem; font-weight: 800; }
+.faculty-guide-group p { margin: 0; color: var(--muted); line-height: 1.65; }
+.faculty-guide-table { width: 100%; margin-block: 22px; border-collapse: collapse; font-size: .9rem; }
+.faculty-guide-table caption { caption-side: bottom; padding-block: 8px; color: var(--muted); font-size: .78rem; text-align: left; }
+.faculty-guide-table th, .faculty-guide-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.faculty-guide-table thead th { border-bottom: 2px solid var(--ink); font-size: .72rem; font-weight: 800; }
+.study-order { margin-block: 34px; padding: 26px; background: var(--soft); }
+.study-order h2 { margin-top: 0; }
+.study-order p { color: var(--muted); line-height: 1.65; }
+.study-order li { margin-block: 12px; color: var(--muted); line-height: 1.65; }
+.study-order li strong { color: var(--ink); }
 .popular-codes { margin-block: 34px; }
 .popular-codes > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .popular-codes a { padding: 8px 11px; border: 1px solid var(--line); color: var(--green-dark); font-family: var(--font-geist-mono); font-size: .75rem; font-weight: 800; }
