@@ -1,6 +1,6 @@
 # AdSense reapplication handoff — NOUN Compass
 
-Prepared: 2026-12-21, branch `content/adsense-fixes` (5 commits on top of `f629099`).
+Prepared: 2026-12-21, branch `content/adsense-fixes` (on top of `f629099`).
 Rejection reason confirmed by owner: **"Low value content"** (not a policy or copyright issue).
 
 This document is the manual-steps checklist. Everything below marked OWNER is a step only
@@ -39,17 +39,20 @@ No further bio input is required unless the owner wants to add more.
 ## 3. Manual steps before reapplying (in order)
 
 1. ~~**Fill the OWNER_INPUT_NEEDED items above**~~ — **DONE** (commit 4fb790b); see section 2.
-2. **Decide the CMP** (consent management platform). If you serve traffic to EEA/UK
-   visitors, Google requires a certified CMP. Options: Google's own Message Manager /
-   certified partners (e.g. Quantcast Choice, CookieYes, OneTrust). Decide before
-   enabling ads; this also determines the privacy-policy wording you may need to tweak.
+2. ~~**Decide the CMP**~~ — **DECIDED 2026-12-21: serve non-personalized ads to EEA/UK/CH visitors**
+   (owner decision; ~1% of traffic — GSC 90d: NGA 1,149 clicks vs UK 8). Implementation is
+   the zero-code AdSense dashboard setting (Privacy & messaging → European regulations →
+   non-personalized ads), applied AFTER approval. No third-party CMP or consent banner
+   needed. Privacy policy updated to state the non-personalized handling for EEA/UK/CH.
 3. **AdSense UI — URL-prefix exclusions.** In the AdSense account, exclude private,
    transactional, tool, support, auth, and callback routes from ads. The code loader
-   already has an allowlist/exclusion list (see `docs/monetization-operations.md` and
-   `lib/adsense.ts`), but AdSense-side exclusions are an independent gate. At minimum:
-   `/dashboard`, `/account`, `/admin`, `/api/*`, `/membership`, `/tools/*`,
+   is a fail-closed allowlist (`lib/adsense.ts`: only durable public editorial/trust
+   pages + `/articles/*` load ads; query strings and fragments never do), but
+   AdSense-side exclusions are an independent gate for their crawler. Exclude:
+   `/dashboard`, `/account` (covers sign-in/up, auth + payment callbacks,
+   reset-password, receipt), `/admin`, `/api`, `/membership`, `/tools`,
    `/course-materials` (interactive), `/exam-prep`, `/fees` (Fee Checker is
-   interactive + account-gated), payment/callback routes, auth routes.
+   interactive + account-gated), `/unsubscribe`, and any future payment/auth routes.
 4. **Re-check `public/ads.txt`.** Currently: `google.com, pub-4073948936216175, DIRECT,
    f08c47fec0942fa0`. Confirm this publisher ID matches the AdSense account you will
    apply with, and that the line is live on the deployed domain.
@@ -80,6 +83,7 @@ No further bio input is required unless the owner wants to add more.
 
 ## 5. Highest-leverage next action
 
-Item 1 is done. Next: settle the CMP decision (section 3, step 2) — it determines
-whether a consent banner is needed for EEA/UK ad traffic and shapes the privacy
-policy wording before reapplication.
+Items 1–2 are done. Next: item 3 — add the URL-prefix exclusions in the AdSense
+dashboard when the account is ready (list above is final and matches the live
+route tree). Then item 4 (ads.txt ID check), item 5 (reapplication), item 6
+(Vercel flags) only after approval.
