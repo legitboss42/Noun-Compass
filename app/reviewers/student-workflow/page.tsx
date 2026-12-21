@@ -18,10 +18,19 @@ export default function Page() {
           access, course registration, results, eLearn, TMA activity, study
           centres, and support workflows.
         </p>
-        {/* OWNER_INPUT_NEEDED: named reviewer credentials (who staffs this
-            desk, relevant background) — provide real material before the
-            next AdSense reapplication; do not let this page imply a named
-            individual until then. */}
+        {/* REVIEWER_NAMED: owner decision 2026-12-21 — desk is staffed by
+            Victorious (founder/editor); real name deliberately not published. */}
+        <h2>Who reviews here</h2>
+        <p>
+          This desk is staffed by Victorious, founder and editor of NOUN
+          Compass. As a current student of Information Technology at the
+          National Open University of Nigeria, the desk holder uses the same
+          portal, eLearn, TMA, and support systems these guides describe, and
+          brings several years of technical support and digital operations
+          experience resolving high volumes of customer issues. Every workflow
+          guide is reviewed against the current portal flow before it is
+          treated as current.
+        </p>
         <h2>What this desk covers</h2>
         <ul>
           <li>Portal login, password reset, and profile updates</li>

@@ -15,7 +15,7 @@ const editorialProfiles: Record<string, EditorialProfile> = {
     type: "Person",
     title: "Founder / Editor, NOUN Compass",
     description:
-      "Founder and editor of NOUN Compass, responsible for editorial direction, technical quality, and student-help publishing.",
+      "Founder and editor of NOUN Compass, a current NOUN student of Information Technology, responsible for editorial direction, technical quality, and student-help publishing.",
   },
   "NOUN Compass Editorial Team": {
     name: "NOUN Compass Editorial Team",

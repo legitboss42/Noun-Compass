@@ -18,10 +18,20 @@ export default function Page() {
           Remita references, e-wallet balances, refunds, payment evidence, and
           NELFUND-related student finance workflows.
         </p>
-        {/* OWNER_INPUT_NEEDED: named reviewer credentials (who staffs this
-            desk, relevant background) — provide real material before the
-            next AdSense reapplication; do not let this page imply a named
-            individual until then. */}
+        {/* REVIEWER_NAMED: owner decision 2026-12-21 — desk is staffed by
+            Victorious (founder/editor); real name deliberately not published. */}
+        <h2>Who reviews here</h2>
+        <p>
+          This desk is staffed by Victorious, founder and editor of NOUN
+          Compass. As a current student of Information Technology at the
+          National Open University of Nigeria, the desk holder personally
+          navigates the fee workflows these guides describe &mdash; Remita
+          references, e-wallet funding, and payment follow-ups &mdash; and
+          runs a digital services business that builds and maintains payment
+          and booking integrations. Every finance guide is reviewed against
+          the current official payment workflow before it is treated as
+          current.
+        </p>
         <h2>What this desk covers</h2>
         <ul>
           <li>Compulsory fees, semester charges, and fee estimates for new and returning students</li>

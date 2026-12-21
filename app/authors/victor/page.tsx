@@ -13,14 +13,31 @@ export default function Page() {
       <section className="container section">
         <span className="eyebrow">Founder profile</span>
         <h1>Victorious</h1>
-        {/* OWNER_INPUT_NEEDED: formal credentials and background (education,
-            professional history, any direct NOUN student experience) — real
-            material from the owner only; never invent a bio for AdSense
-            reapplication. */}
         <p>
           Victorious is the founder and editor of NOUN Compass, responsible for
           the site direction, technical quality, and publishing standards behind
           its student-help guides and tools.
+        </p>
+        <h2>Student experience</h2>
+        <p>
+          Victorious is a current student of Information Technology at the
+          National Open University of Nigeria (B.Sc., 2023&ndash;2027, expected).
+          The guides are written from the position of a student who navigates
+          the same portal, fee workflows, registration cycles, and examination
+          processes they describe &mdash; and who feels the cost of an unclear
+          instruction when a deadline depends on it.
+        </p>
+        <h2>Professional background</h2>
+        <p>
+          Victorious founded a digital services business delivering website
+          development, SEO, and business-automation solutions, and has spent
+          several years in technical support and digital operations roles
+          resolving high volumes of customer enquiries across phone, email,
+          and chat channels. That combination &mdash; building production web
+          applications and answering other people&apos;s technical problems all
+          day &mdash; is what shapes how the guides are written: plain language,
+          exact steps, and an honest boundary between general guidance and what
+          only the official NOUN record can settle.
         </p>
         <h2>Editorial role</h2>
         <p>
