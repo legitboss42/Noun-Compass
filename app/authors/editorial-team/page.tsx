@@ -60,6 +60,17 @@ export default function Page() {
           the page.
         </p>
 
+        <h2>Quality checks before publication</h2>
+        <p>
+          Guides also run through automated content quality checks that look
+          for duplicated sections, hollow pages that list course codes
+          without explaining anything, and boilerplate repeated across
+          articles. These checks catch structural problems early; the review
+          desks then cover the substance of fee and workflow guidance. Read
+          how the site is funded and governed on the{" "}
+          <Link href="/about">About page</Link>.
+        </p>
+
         <h2>How sources and changing information are handled</h2>
         <p>
           NOUN procedures can change after a guide is published. For that
