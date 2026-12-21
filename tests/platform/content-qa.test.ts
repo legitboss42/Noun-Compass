@@ -87,6 +87,18 @@ test("findCrossArticleDuplicates ignores short shared boilerplate", () => {
   assert.equal(findCrossArticleDuplicates(articles).length, 0);
 });
 
+test("findCrossArticleDuplicates exempts the Related NOUN Guides navigation widget", () => {
+  const navList = "Use these guides as the next part of the student workflow: pay fees safely, check the fee checker, and open a support ticket when a payment stalls.";
+  const articles = [
+    { file: "a.mdx", parsed: parseArticle(`---\ntitle: A\n---\n## Related NOUN Guides\n\n${navList}\n\n## Real\n\n${SHARED_SECTION}`) },
+    { file: "b.mdx", parsed: parseArticle(`---\ntitle: B\n---\n## Related NOUN Guides\n\n${navList}\n\n## Real\n\n${SHARED_SECTION}`) },
+  ];
+  // The identical Real sections are still flagged; only the nav widget is exempt.
+  const dupes = findCrossArticleDuplicates(articles);
+  assert.equal(dupes.length, 1);
+  assert.equal(dupes[0].section, "Real");
+});
+
 test("flagHollowCoursePages flags process-only course-code articles", () => {
   const flagged = flagHollowCoursePages([{ file: "gst302-summary.mdx", parsed: parseArticle(HOLLOW_COURSE_ARTICLE) }]);
   assert.equal(flagged.length, 1);
@@ -122,4 +134,27 @@ test("flagHollowCoursePages is not fooled by course code inside a heading", () =
 test("flagHollowCoursePages ignores articles not targeting a course code", () => {
   const parsed = parseArticle(`---\ntitle: How to pay fees\nprimaryKeyword: noun school fees\n---\n## Paying Fees\n\nGST302 is a course code and this article is about school fees payment through the Remita platform for all NOUN students registered for the current semester session.`);
   assert.equal(flagHollowCoursePages([{ file: "fees.mdx", parsed }]).length, 0);
+});
+
+const SPARSE_SUBSTANTIVE_COURSE_ARTICLE = `---
+title: 'GST302 Summary Themes'
+slug: gst302-sparse
+primaryKeyword: GST302 summary
+---
+## What The Course Covers
+
+GST302 is Business Creation and Growth, a compulsory two-credit-unit General Studies course. The material moves from the concept of business and new value creation through business planning, start-up decisions, opportunity search, and legal issues, then covers feasibility analysis and new venture financing, the theories and challenges of growth, growth strategies such as franchising and mergers, sources of funds, marketing and the marketing mix, ethics and social responsibility, e-commerce expansion, and the personal disciplines of managing the transition from start-up to growth.
+
+## How The Grade Is Built
+
+Continuous assessment carries up to sixty percent of the total grade. A business plan presentation is worth up to twenty percent, an enterprise built from the plan idea is worth up to thirty percent, and forum participation with a portfolio is worth up to ten percent when the participation threshold is met. The final examination carries the remaining forty percent and is built on application, analysis, and evaluation rather than recall.
+
+## How To Revise
+
+Work through the modules in order, keep notes and jottings per study unit as you go, participate in the discussion forums every week, and practise scenario questions instead of re-reading definitions. The intended learning outcomes at the start of each unit are the course's own checklist for confirming you can do what the unit promised.
+`;
+
+test("flagHollowCoursePages does not flag substantive articles that mention the code sparsely", () => {
+  const flagged = flagHollowCoursePages([{ file: "gst302-sparse.mdx", parsed: parseArticle(SPARSE_SUBSTANTIVE_COURSE_ARTICLE) }]);
+  assert.equal(flagged.length, 0);
 });

@@ -6,8 +6,8 @@
 //  2. findCrossArticleDuplicates — identical ## section bodies shared across articles
 //     (templated/scaled content signal).
 //  3. flagHollowCoursePages — course-code-targeted articles (primaryKeyword like "GST302 ...")
-//     whose body never defines or describes the course, or mentions the code so rarely the
-//     page reads as a keyword shell. Candidates for manual review.
+//     whose body never defines or describes the course: keyword shells. Keyword
+//     density is reported as context, but only the missing definition triggers.
 //
 // Usage: node scripts/content-qa/detect-duplicates.mjs [--dir content/articles] [--json]
 // Exit code 1 when any finding exists (usable as a CI / pre-application gate).
@@ -18,7 +18,12 @@ import { pathToFileURL } from "node:url";
 
 const MIN_INTRA_WORDS = 25;
 const MIN_CROSS_WORDS = 30;
-const HOLLOW_DENSITY_FLOOR_PER_100 = 0.5;
+
+// Section headings that are intentional site navigation, not content. Identical
+// link lists under these headings are boilerplate shared across the whole site
+// (every page's "related reading" widget) and are exempt from the cross-article
+// duplicate check. Content sections must never use these headings.
+const NAV_BOILERPLATE_HEADINGS = new Set(["related noun guides"]);
 
 export function parseArticle(mdx) {
   const match = mdx.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -101,6 +106,7 @@ export function findCrossArticleDuplicates(articles) {
   const byBody = new Map();
   for (const { file, parsed } of articles) {
     for (const section of extractSections(parsed.body, 2, 2)) {
+      if (NAV_BOILERPLATE_HEADINGS.has(section.heading.toLowerCase())) continue;
       const normalized = normalizeText(section.body);
       if (wordCount(section.body) < MIN_CROSS_WORDS) continue;
       if (!byBody.has(normalized)) byBody.set(normalized, []);
@@ -139,13 +145,14 @@ export function flagHollowCoursePages(articles) {
       (sentence) => sentence.includes(code) && DEFINITION_VERBS.test(sentence),
     );
     const densityPer100 = words > 0 ? (occurrences / words) * 100 : 0;
+    // Trigger rule: a course-code page is hollow when no body sentence defines
+    // or describes the course. Keyword density is reported as context for
+    // manual review but is not a trigger on its own — long-form summaries
+    // naturally mention a code sparsely after defining it once.
     const reasons = [];
     if (definitionSentences.length === 0) reasons.push("no sentence defines or describes the course");
-    if (densityPer100 < HOLLOW_DENSITY_FLOOR_PER_100) {
-      reasons.push(`code density ${densityPer100.toFixed(2)}/100 words is below ${HOLLOW_DENSITY_FLOOR_PER_100}`);
-    }
     if (reasons.length > 0) {
-      findings.push({ file, primaryKeyword: keyword, code, occurrences, words, reasons });
+      findings.push({ file, primaryKeyword: keyword, code, occurrences, words, densityPer100: Number(densityPer100.toFixed(2)), reasons });
     }
   }
   return findings;

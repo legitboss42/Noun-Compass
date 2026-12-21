@@ -84,9 +84,9 @@ const articleFaqs: Record<string, ArticleFaq[]> = {
     { question: "Should general students start with the special-centre guide?", answer: "Usually no. General students should begin with the standard verified-centre pages and only use the special-centre guide when that category is directly relevant." },
   ],
   "gst302-summary": [
-    { question: "Is this GST302 guide a replacement for official course material?", answer: "No. It is an original study-planning guide. Use the current official material as your primary learning source." },
-    { question: "How should I revise GST302?", answer: "Study the official objectives, explain concepts in your own words, connect them to practical examples, and test recall regularly." },
-    { question: "Are these prompts copied from past questions?", answer: "No. NOUN Compass focuses on original learning guidance rather than past-question repositories." },
+    { question: "What is GST302 about?", answer: "GST302 (Business Creation and Growth) is a compulsory two-credit-unit General Studies course covering business planning, feasibility analysis, growth strategies, funding, marketing, ethics, e-commerce, and the transition from start-up to growth." },
+    { question: "How is GST302 assessed?", answer: "Continuous assessment carries up to 60%: a business plan presentation (20%), an enterprise built from the plan idea (30%), and forum participation plus portfolio (10%, gated at 75% participation). The final 90-minute e-examination of 60 multiple-choice questions carries 40%." },
+    { question: "How many modules does GST302 have?", answer: "The official First Edition organises GST302 into 25 study units across seven modules, from the concept of business and new value creation to managing the transition from start-up to growth." },
   ],
   "noun-support-ticket-guide": [
     { question: "What makes a useful support ticket?", answer: "A useful ticket states the task, exact problem, date, reference, evidence, and the specific help requested without exposing passwords." },
