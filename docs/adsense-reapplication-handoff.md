@@ -52,20 +52,23 @@ No further bio input is required unless the owner wants to add more.
    Follow-up: reconcile the `/privacy-policy` ad-disclosure wording (commit d55c250 says
    "non-personalized ads for EEA/UK/CH") with the consent-message flow now that EEA/UK/CH
    visitors get a consent prompt instead of automatic NPA.
-3. **AdSense UI — URL-prefix exclusions.** In the AdSense account, exclude private,
-   transactional, tool, support, auth, and callback routes from ads. The code loader
-   is a fail-closed allowlist (`lib/adsense.ts`: only durable public editorial/trust
-   pages + `/articles/*` load ads; query strings and fragments never do), but
-   AdSense-side exclusions are an independent gate for their crawler. Exclude:
+3. ~~**AdSense UI — URL-prefix exclusions**~~ — **DONE 2026-12-21: 10 prefix
+   exclusions SAVED for nouncompass.me** (Ads → By site → nouncompass.me → Edit →
+   Excluded pages → Add exclusion → "All pages under this section" → Apply to site →
+   Apply now → Save). Saved list, verified after a full reload: `nouncompass.me` +
    `/dashboard`, `/account` (covers sign-in/up, auth + payment callbacks,
    reset-password, receipt), `/admin`, `/api`, `/membership`, `/tools`,
    `/course-materials` (interactive), `/exam-prep`, `/fees` (Fee Checker is
-   interactive + account-gated), `/unsubscribe`, and any future payment/auth routes.
-4. **Re-check `public/ads.txt`.** Currently: `google.com, pub-4073948936216175, DIRECT,
-   f08c47fec0942fa0`. Confirm this publisher ID matches the AdSense account you will
-   apply with, and that the line is live on the deployed domain.
-5. **Submit the AdSense application** for the live URL-prefix property. Reapplication
-   framing — lead with the low-value-content work:
+   interactive + account-gated), `/unsubscribe`. Google notes changes can take up
+   to an hour to reflect. The code loader (`lib/adsense.ts` fail-closed allowlist)
+   remains the primary gate; these are the independent AdSense-side gate. When new
+   payment/auth routes appear, add them to this list.
+4. ~~**Re-check `public/ads.txt`**~~ — **DONE: `google.com, pub-4073948936216175,
+   DIRECT, f08c47fec0942fa0` is AUTHORISED and live on the deployed domain**
+   (re-verified 2026-12-21; publisher ID matches the AdSense account).
+5. ~~**Submit the AdSense application**~~ — **DONE 2026-12-21: review requested**
+   (site status "Getting ready" / "Review requested"), submitted after the fixes
+   above were live. Reapplication framing used — led with the low-value-content work:
    - The site was rejected for low value content; the hollow/duplicate/thin pages were
      rewritten and a permanent automated content-QA gate now blocks that pattern from
      returning.
@@ -91,8 +94,8 @@ No further bio input is required unless the owner wants to add more.
 
 ## 5. Highest-leverage next action
 
-Items 1–2 are done (consent message published 2026-12-21). Next: item 3 — add the
-URL-prefix exclusions in the AdSense dashboard when the account is ready (list above is
-final and matches the live route tree). Then item 4 (ads.txt ID check), item 5
-(reapplication — mention the published European regulations consent message in the
-framing), item 6 (Vercel flags) only after approval.
+Items 1–3 and 5 are done (consent message published + URL-prefix exclusions saved,
+2026-12-21; review requested). Remaining: wait for the Google review decision
+(days–weeks), then item 6 (Vercel env flags) — owner gate, only after approval.
+Follow-up while waiting: reconcile the `/privacy-policy` ad-disclosure wording with
+the consent-message flow (see item 2).
