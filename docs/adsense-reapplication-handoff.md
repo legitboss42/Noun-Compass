@@ -21,24 +21,24 @@ the site owner can perform; the code-side remediation is complete and verified.
 Verified at handoff: `npm run test:platform` (204 pass, 0 fail), `npm run lint` clean,
 `npm run build` green, detector exit 0.
 
-## 2. OWNER_INPUT_NEEDED — real bio material (do not let AI invent these)
+## 2. Bio/credential material — RESOLVED 2026-12-21 (commit 4fb790b)
 
-Marked as HTML comments in the source; listed here so nothing is missed:
+Owner decisions, applied:
+- `/authors/victor`: added honest credentials — current NOUN B.Sc. Information
+  Technology student (2023–2027 expected), digital-services founder, technical
+  support/operations background. Owner direction: the real name is NOT
+  published; "Victorious" remains the site identity everywhere.
+- Both reviewer desks: "Who reviews here" names Victorious (founder/editor) as
+  the reviewer, with desk-specific rationale. `OWNER_INPUT_NEEDED` markers
+  removed; replaced with `REVIEWER_NAMED` decision comments.
+- `lib/editorial.ts`: the current-NOUN-student fact now flows into every
+  article's JSON-LD author schema.
 
-1. **`app/authors/victor/page.tsx`** — formal credentials and background (education,
-   professional history, any direct NOUN student experience). The page currently
-   describes only repo-derivable responsibilities.
-2. **`app/reviewers/student-finance/page.tsx`** — named reviewer credentials for the desk
-   (who staffs it, relevant background), or a decision to keep the desk role-based.
-3. **`app/reviewers/student-workflow/page.tsx`** — same as above.
-
-AdSense reviewers weigh real, verifiable authorship signals. Partial or vague real
-material beats nothing; invented material is a policy risk.
+No further bio input is required unless the owner wants to add more.
 
 ## 3. Manual steps before reapplying (in order)
 
-1. **Fill the OWNER_INPUT_NEEDED items above** (or consciously decide to keep role-based
-   desks and a minimal founder bio).
+1. ~~**Fill the OWNER_INPUT_NEEDED items above**~~ — **DONE** (commit 4fb790b); see section 2.
 2. **Decide the CMP** (consent management platform). If you serve traffic to EEA/UK
    visitors, Google requires a certified CMP. Options: Google's own Message Manager /
    certified partners (e.g. Quantcast Choice, CookieYes, OneTrust). Decide before
@@ -80,6 +80,6 @@ material beats nothing; invented material is a policy risk.
 
 ## 5. Highest-leverage next action
 
-Fill the three OWNER_INPUT_NEEDED bio items with real material — author/reviewer
-credibility is the one signal AdSense weighs that no code change can supply, and it
-gates the reapplication.
+Item 1 is done. Next: settle the CMP decision (section 3, step 2) — it determines
+whether a consent banner is needed for EEA/UK ad traffic and shapes the privacy
+policy wording before reapplication.
