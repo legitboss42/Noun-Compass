@@ -149,7 +149,7 @@ export function AcademicCountdownSidebar() {
         <div className="academic-links">
           <Link href="/articles/nouonline-student-dashboard">See the dashboard guide</Link>
           <Link href="/articles/noun-tma-deadline-guide">Review TMA deadlines</Link>
-          <a href="https://www.nouonline.nou.edu.ng/" target="_blank" rel="noreferrer">Open official portal</a>
+          <a href="https://student.nounonline.nou.edu.ng/" target="_blank" rel="noreferrer">Open official portal</a>
         </div>
       </div>
     </aside>
