@@ -513,7 +513,7 @@ export function HomepageFooter() {
         <a
           aria-label="Built and managed by WebGrowth"
           className={styles.webGrowthCredit}
-          href="https://webgrowth.info"
+          href="https://webgrowth.tech"
           rel="noopener noreferrer"
           target="_blank"
         >
