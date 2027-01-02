@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CategoryRoute, categoryMetadata } from "@/app/category-route";
+import { SemesterPassHubBanner } from "@/components/semester-pass-hub-banner";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string }> }): Promise<Metadata> {
   const { q = "" } = await searchParams;
@@ -12,5 +13,12 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 }
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
-  return <div id="guides"><CategoryRoute slug="student-guides" query={q} /></div>;
+  return (
+    <div id="guides">
+      <CategoryRoute slug="student-guides" query={q} />
+      <div className="container">
+        <SemesterPassHubBanner hub="student-guides" />
+      </div>
+    </div>
+  );
 }

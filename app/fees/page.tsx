@@ -3,6 +3,7 @@ import { ArticleCard } from "@/components/article-card";
 import { Breadcrumbs, DisclaimerBox } from "@/components/article-elements";
 import { FeeChecker } from "@/components/fee-checker";
 import { SocialLinks } from "@/components/social-links";
+import { SemesterPassHubBanner } from "@/components/semester-pass-hub-banner";
 import { getArticlesByCategory } from "@/lib/articles";
 import { createMetadata } from "@/lib/metadata";
 import { getCurrentUser } from "@/lib/platform/auth";
@@ -52,6 +53,7 @@ export default async function FeesPage() {
         <h2>Move from estimate to verified payment</h2>
         <div><Link href="/articles/noun-school-fees-new-students"><em>01</em><strong>Understand the charges</strong><span>Review the likely compulsory and semester costs.</span></Link><Link href="/articles/how-to-pay-noun-school-fees#understanding-the-noun-e-wallet-system"><em>02</em><strong>Check your e-wallet</strong><span>Compare balances, charges, and existing records.</span></Link><Link href="/articles/how-to-pay-noun-school-fees"><em>03</em><strong>Pay through the right route</strong><span>Follow the Remita process and keep every reference.</span></Link><Link href="/articles/how-to-register-noun-courses"><em>04</em><strong>Verify before registration</strong><span>Confirm the payment reflected before selecting courses.</span></Link></div>
       </section>
+      <SemesterPassHubBanner hub="fees" />
       <DisclaimerBox />
       <section className={styles.guides}>
         <div className="section-heading"><div><span className="eyebrow">Understand your payment</span><h2>Essential school fee guides</h2></div><Link href="/student-guides?q=school+fees">View all fee guides</Link></div>

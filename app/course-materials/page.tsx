@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs, DisclaimerBox } from "@/components/article-elements";
 import { CourseMaterialSummaryTool } from "@/components/course-material-summary-tool";
 import { SectionScrollButton } from "@/components/section-scroll-button";
+import { SemesterPassHubBanner } from "@/components/semester-pass-hub-banner";
 import {
   courseMaterialDownloadUrl,
   courseMaterials,
@@ -248,6 +249,8 @@ export default async function CourseMaterialsPage({
             .
           </p>
         </aside>
+
+        <SemesterPassHubBanner hub="course-materials" />
 
         <DisclaimerBox />
 
